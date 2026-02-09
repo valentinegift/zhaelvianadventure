@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choosing you to be my Valentine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #1a1a2e;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: url('https://files.catbox.moe/ok5mib.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 8px solid #A2D2FF;
+            border-image: repeating-linear-gradient(45deg, #8FC9FF, #A2D2FF 10px, #BDEOFE 10px, #D1E8FC 20px) 10;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            position: relative;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .page.hidden {
+            display: none !important;
+        }
+
+        h1, h2 {
+            color: #8FC9FF;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 0 #BDEOFE;
+            font-size: 1.8rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #A2D2FF;
+        }
+
+        h3 {
+            color: #8FC9FF;
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        .pixel-button {
+            background-color: #8FC9FF;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            margin: 10px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #BDEOFE;
+            transition: all 0.1s;
+            position: relative;
+            min-width: 160px;
+            border-radius: 0;
+        }
+
+        .pixel-button:hover, .pixel-button:focus {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0 #BDEOFE;
+            background-color: #A2D2FF;
+        }
+
+        .pixel-button:active {
+            transform: translate(5px, 5px);
+            box-shadow: 0px 0px 0 #BDEOFE;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #D1E8FC;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s;
+        }
+
+        .loading-screen.hidden {
+            display: none;
+        }
+
+        .loading-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: #8FC9FF;
+        }
+
+        .gift-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .gift-item {
+            width: 150px;
+            margin: 15px;
+            padding: 15px;
+            background-color: #BDEOFE;
+            border: 4px solid #A2D2FF;
+        }
+
+        .gift-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Maze Game Styles */
+        .maze-container {
+            margin: 25px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .maze {
+            display: grid;
+            grid-template-columns: repeat(15, 20px);
+            grid-template-rows: repeat(15, 20px);
+            gap: 1px;
+            background-color: #A2D2FF;
+            border: 4px solid #8FC9FF;
+            margin-bottom: 20px;
+        }
+
+        .maze-cell {
+            width: 20px;
+            height: 20px;
+            background-color: #D1E8FC;
+        }
+
+        .maze-wall {
+            background-color: #8FC9FF;
+        }
+
+        .maze-player {
+            background-image: url('https://files.catbox.moe/07m1ou.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .maze-goal {
+            background-image: url('https://files.catbox.moe/znoh2r.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #FFD6E0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(2, 60px);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            background-color: #8FC9FF;
+            border: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #BDEOFE;
+        }
+
+        .control-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #BDEOFE;
+        }
+
+        .up-btn {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .left-btn {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .down-btn {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .right-btn {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .letter-content {
+            background-color: #FFFAF0;
+            border: 4px solid #BDEOFE;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            box-shadow: 5px 5px 0 #A2D2FF;
+            color: #2c3e50;
+        }
+
+        .music-note {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: #8FC9FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            border: 2px solid #A2D2FF;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .music-note.playing {
+            background-color: #A2D2FF;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-3px); }
+        }
+
+        .pixel-heart {
+            width: 40px;
+            height: 40px;
+            margin: 10px;
+            animation: float 3s infinite ease-in-out;
+            display: inline-block;
+            background-image: url('https://files.catbox.moe/l0k2xu.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .love-icon {
+            width: 20px;
+            height: 20px;
+            margin: 0 5px;
+            vertical-align: middle;
+            display: inline-block;
+            background-image: url('https://files.catbox.moe/l0k2xu.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question-container {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: rgba(189, 224, 254, 0.3);
+            border: 4px dashed #A2D2FF;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            .maze {
+                grid-template-columns: repeat(15, 15px);
+                grid-template-rows: repeat(15, 15px);
+            }
+            
+            .maze-cell {
+                width: 15px;
+                height: 15px;
+            }
+            
+            .pixel-button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                min-width: 140px;
+            }
+            
+            .pixel-heart {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .love-icon {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="https://files.catbox.moe/l0k2xu.png" alt="Loading" class="loading-icon">
+        <p class="loading-text">Loading...</p>
+    </div>
+
+    <!-- All Pages in Single Container -->
+    <div class="container" id="mainContainer">
+        <!-- Page 1: Introduction -->
+        <div class="page" id="page1">
+            <div class="music-note" id="musicToggle1">♪</div>
+            <h1>Hello, <span id="userName">Elvian,my husbaby</span> <span class="love-icon"></span></h1>
+            <p>I've created something special for you...</p>
+            <p>Are you ready for a little Valentine's adventure?</p>
+            <div class="pixel-heart"></div>
+            <button class="pixel-button" id="startBtn">Let's Begin!</button>
+        </div>
+
+        <!-- Page 2-6: Questions (same as before) -->
+        <!-- Page 2 -->
+        <div class="page hidden" id="page2">
+            <div class="music-note" id="musicToggle2">♪</div>
+            <h2>Question 1</h2>
+            <div class="question-container">
+                <p>Do you believe in love at first sight?</p>
+            </div>
+            <p>Or should I walk by again? <span class="love-icon"></span></p>
+            <div style="margin-top: 30px;">
+                <button class="pixel-button" data-next="3">Absolutely!</button>
+                <button class="pixel-button" data-next="3">Maybe...</button>
+            </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page hidden" id="page3">
+            <div class="music-note" id="musicToggle3">♪</div>
+            <h2>Question 2</h2>
+            <div class="question-container">
+                <p>If you were a star in the sky...</p>
+                <p>Would you shine just for me? <span class="love-icon"></span></p>
+            </div>
+            <div style="margin-top: 30px;">
+                <button class="pixel-button" data-next="4">Always for you!</button>
+                <button class="pixel-button" data-next="4">I'd be your moon too</button>
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page hidden" id="page4">
+            <div class="music-note" id="musicToggle4">♪</div>
+            <h2>Question 3</h2>
+            <div class="question-container">
+                <p>They say love is like a puzzle...</p>
+                <p>Do you think we fit perfectly together? <span class="love-icon"></span></p>
+            </div>
+            <div style="margin-top: 30px;">
+                <button class="pixel-button" data-next="5">Like puzzle pieces!</button>
+                <button class="pixel-button" data-next="5">We complete each other</button>
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page hidden" id="page5">
+            <div class="music-note" id="musicToggle5">♪</div>
+            <h2>Question 4</h2>
+            <div class="question-container">
+                <p>If love was a color...</p>
+                <p>What color would our love be? <span class="love-icon"></span></p>
+            </div>
+            <div style="margin-top: 30px;">
+                <button class="pixel-button" data-next="6">All the colors!</button>
+                <button class="pixel-button" data-next="6">Rainbow colored</button>
+            </div>
+        </div>
+
+        <!-- Page 6: Valentine Question -->
+        <div class="page hidden" id="page6">
+            <div class="music-note" id="musicToggle6">♪</div>
+            <h2>The Final Question</h2>
+            <div class="question-container">
+                <p>After all these questions...</p>
+                <p>There's one more thing I need to ask you:</p>
+                <h3>Will you be my Valentine? <span class="love-icon"></span></h3>
+            </div>
+            <div style="margin-top: 40px;">
+                <button class="pixel-button" id="yesBtn">YES! Absolutely! <span class="love-icon"></span></button>
+                <button class="pixel-button" id="noBtn">Hmm...</button>
+            </div>
+        </div>
+
+        <!-- Page 7: Thank You Page -->
+        <div class="page hidden" id="page7">
+            <div class="music-note" id="musicToggle7">♪</div>
+            <h2>Thank You! <span class="pixel-heart"></span></h2>
+            <p>Your "Yes" just made my whole year!</p>
+            <p>I'm so incredibly happy and grateful <span class="love-icon"></span></p>
+            <p>Now, here's a letter straight from my heart...</p>
+            <button class="pixel-button" id="toLetterBtn">Read My Letter <span class="love-icon"></span></button>
+        </div>
+
+        <!-- Page 8: Valentine Letter -->
+        <div class="page hidden" id="page8">
+            <div class="music-note" id="musicToggle8">♪</div>
+            <h2>My Love Letter <span class="love-icon"></span></h2>
+            <div class="letter-content">
+                <!-- VALENTINE_LETTER_CONTENT -->
+                Sayang,<br>Happy Valentine’s Day 🤍<br>I just want you to know how grateful I am to have you in my life. In a world that can be loud and tiring, you’re my calm. You make ordinary days feel special just by being you.<br>Thank you for staying, for understanding, and for loving me in ways words can’t fully explain. I promise to keep choosing you, cheering for you, and caring for you today and always.<br>I’m really lucky to love you, and even luckier to be loved by you.<br>Always yours,<br>🤍
+            </div>
+            <button class="pixel-button" id="nextToGiftsBtn">Next ➤</button>
+        </div>
+
+        <!-- Page 9: Gifts -->
+        <div class="page hidden" id="page9">
+            <div class="music-note" id="musicToggle9">♪</div>
+            <h2>For You, Elvian,my husbaby <span class="love-icon"></span></h2>
+            <p>i brought this for you!</p>
+            <div class="gift-container">
+                <div class="gift-item">
+                    <div class="gift-icon" id="chocolateIcon"></div>
+                    <p>Sweet Chocolate</p>
+                    <p style="font-size: 0.7rem;">As sweet as your smile</p>
+                </div>
+                <div class="gift-item">
+                    <div class="gift-icon" id="flowerIcon"></div>
+                    <p>Beautiful Flowers</p>
+                    <p style="font-size: 0.7rem;">As beautiful as you</p>
+                </div>
+            </div>
+            <!-- FOOD_LETTER -->
+            <p>My love,<br>Happy Valentine’s Day 🫶<br>If love had a shape, it would look like you. If comfort had a name, it would be yours. Every little thing you do somehow stays in my heart longer than it should and I don’t mind at all.<br>I love the way you exist in my life, quietly but deeply. No matter how busy, tired, or messy the day gets, you’re still my favourite thought.<br>Thank you for being my safe place, my happiness, and my person.<br>With all my heart,<br>🤍 <span class="love-icon"></span></p>
+            <button class="pixel-button" id="nextToGameBtn">Let's Play! <span class="love-icon"></span></button>
+        </div>
+
+        <!-- Page 10: Maze Game -->
+        <div class="page hidden" id="page10">
+            <div class="music-note" id="musicToggle10">♪</div>
+            <h2>Find me in the maze <span class="love-icon"></span></h2>
+            <p>Navigate through the maze to find my heart</p>
+            <p>Use the controls or arrow keys to move</p>
+            
+            <div class="maze-container">
+                <div class="maze" id="maze"></div>
+                <div class="controls">
+                    <button class="control-btn up-btn" id="upBtn">↑</button>
+                    <button class="control-btn left-btn" id="leftBtn">←</button>
+                    <button class="control-btn down-btn" id="downBtn">↓</button>
+                    <button class="control-btn right-btn" id="rightBtn">→</button>
+                </div>
+            </div>
+            
+            <p id="gameMessage">Find me in the maze! <span class="love-icon"></span></p>
+        </div>
+
+        <!-- Page 11: Completion -->
+        <div class="page hidden" id="page11">
+            <div class="music-note" id="musicToggle11">♪</div>
+            <h2>You Found Me! <span class="love-icon"></span></h2>
+            <div class="pixel-heart"></div>
+            <!-- MAZE_LETTER -->
+            <p>Loving you feels like home warm, steady, and real. I don’t need perfect days as long as I have you. Thank you for being you, for choosing me, and for making my heart feel full.<br>I’m always on your side.<br>Always.</p>
+            <p style="margin-top: 30px; color: #8FC9FF;">I love you more than word can express! <span class="love-icon"></span></p>
+            <button class="pixel-button" id="restartBtn">Start Over 🔄</button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://files.catbox.moe/yqzhnl.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // DOM Elements
+        const loadingScreen = document.getElementById('loadingScreen');
+        const pages = {
+            1: document.getElementById('page1'),
+            2: document.getElementById('page2'),
+            3: document.getElementById('page3'),
+            4: document.getElementById('page4'),
+            5: document.getElementById('page5'),
+            6: document.getElementById('page6'),
+            7: document.getElementById('page7'),
+            8: document.getElementById('page8'),
+            9: document.getElementById('page9'),
+            10: document.getElementById('page10'),
+            11: document.getElementById('page11')
+        };
+        
+        // Game Variables
+        let currentPage = 1;
+        let maze = [];
+        let playerPosition = { x: 1, y: 1 };
+        let goalPosition = { x: 13, y: 13 };
+        let musicPlaying = false;
+        let musicStarted = false;
+        
+        // Initialize the page
+        function init() {
+            console.log("Initializing Valentine Adventure...");
+            
+            // Set gift icons
+            document.getElementById('chocolateIcon').style.backgroundImage = "url('https://files.catbox.moe/wju0zz.png')";
+            document.getElementById('flowerIcon').style.backgroundImage = "url('https://files.catbox.moe/cl7twp.png')";
+            
+            // Replace Elvian,my husbaby in all pages
+            const namePlaceholder = "Elvian,my husbaby";
+            const nameElements = document.querySelectorAll('#userName');
+            nameElements.forEach(el => {
+                if (el.textContent === "Elvian,my husbaby") {
+                    el.textContent = namePlaceholder;
+                }
+            });
+            
+            // Replace Elvian,my husbaby in h2 page 9
+            const nameInH2 = document.querySelector('#page9 h2');
+            if (nameInH2) {
+                nameInH2.innerHTML = nameInH2.innerHTML.replace("Elvian,my husbaby", namePlaceholder);
+            }
+            
+            // Hide loading screen after 1.5 seconds
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                console.log("Loading screen hidden");
+            }, 1500);
+            
+            // Set up event listeners for all buttons
+            document.getElementById('startBtn').addEventListener('click', () => navigateToPage(2));
+            document.getElementById('yesBtn').addEventListener('click', () => navigateToPage(7));
+            document.getElementById('noBtn').addEventListener('click', handleNoClick);
+            document.getElementById('toLetterBtn').addEventListener('click', () => navigateToPage(8));
+            document.getElementById('nextToGiftsBtn').addEventListener('click', () => navigateToPage(9));
+            document.getElementById('nextToGameBtn').addEventListener('click', () => {
+                initializeMaze();
+                navigateToPage(10);
+            });
+            document.getElementById('restartBtn').addEventListener('click', () => navigateToPage(1));
+            
+            // Set up event listeners for question buttons
+            document.querySelectorAll('.pixel-button[data-next]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextPage = parseInt(this.getAttribute('data-next'));
+                    navigateToPage(nextPage);
+                });
+            });
+            
+            // Music toggle for all pages
+            for (let i = 1; i <= 11; i++) {
+                const toggle = document.getElementById(`musicToggle${i}`);
+                if (toggle) {
+                    toggle.addEventListener('click', toggleMusic);
+                }
+            }
+            
+            // Start music on first interaction
+            document.body.addEventListener('click', startMusicOnInteraction, { once: true });
+            document.body.addEventListener('touchstart', startMusicOnInteraction, { once: true });
+            
+            // Initialize maze game controls
+            initMazeControls();
+            
+            console.log("Valentine Adventure initialized successfully!");
+        }
+        
+        // Page navigation with loading screen
+        function navigateToPage(pageNumber) {
+            console.log(`Navigating to page ${pageNumber}`);
+            
+            // Show loading screen
+            loadingScreen.classList.remove('hidden');
+            
+            // Hide current page
+            if (pages[currentPage]) {
+                pages[currentPage].classList.add('hidden');
+            }
+            
+            // Show new page after loading delay
+            setTimeout(() => {
+                if (pages[pageNumber]) {
+                    pages[pageNumber].classList.remove('hidden');
+                }
+                loadingScreen.classList.add('hidden');
+                
+                currentPage = pageNumber;
+                
+                // Special handling for game page
+                if (pageNumber === 10) {
+                    renderMaze();
+                }
+                
+                console.log(`Now on page ${pageNumber}`);
+            }, 1500);
+        }
+        
+        // Handle "No" button click with moving effect
+        function handleNoClick() {
+            console.log("No button clicked");
+            const page6 = document.getElementById('page6');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Calculate random position within container
+            const containerRect = page6.getBoundingClientRect();
+            const maxX = containerRect.width - noBtn.offsetWidth - 40;
+            const maxY = containerRect.height - noBtn.offsetHeight - 40;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            // Move button to random position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change "Yes" button text to encourage clicking
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.textContent = "Please say yes! ";
+            yesBtn.innerHTML += '<span class="love-icon"></span>';
+            yesBtn.style.transform = "scale(1.1)";
+            yesBtn.style.backgroundColor = "#A2D2FF";
+            yesBtn.style.animation = "pulse 1s infinite";
+            
+            // Add a message
+            let message = document.querySelector('.no-message');
+            if (!message) {
+                message = document.createElement('p');
+                message.textContent = "Don't make me beg! Try the other button! ";
+                message.innerHTML += '<span class="love-icon"></span>';
+                message.style.color = "#A2D2FF";
+                message.style.marginTop = "20px";
+                message.style.fontSize = "0.8rem";
+                message.classList.add('no-message');
+                page6.appendChild(message);
+            }
+        }
+        
+        // Music controls
+        function startMusicOnInteraction() {
+            if (!musicStarted) {
+                console.log("Starting music on first interaction");
+                const music = document.getElementById('backgroundMusic');
+                music.volume = 0.5;
+                music.play().then(() => {
+                    musicPlaying = true;
+                    musicStarted = true;
+                    updateMusicButtons();
+                    console.log("Music started successfully");
+                }).catch(e => {
+                    console.log("Autoplay prevented:", e);
+                    // Show play button on all pages
+                    for (let i = 1; i <= 11; i++) {
+                        const toggle = document.getElementById(`musicToggle${i}`);
+                        if (toggle) {
+                            toggle.textContent = "▶";
+                            toggle.style.backgroundColor = "#8FC9FF";
+                        }
+                    }
+                });
+            }
+        }
+        
+        function toggleMusic() {
+            if (!musicStarted) {
+                startMusicOnInteraction();
+                return;
+            }
+            
+            const music = document.getElementById('backgroundMusic');
+            if (musicPlaying) {
+                music.pause();
+                musicPlaying = false;
+                console.log("Music paused");
+            } else {
+                music.play();
+                musicPlaying = true;
+                console.log("Music playing");
+            }
+            
+            updateMusicButtons();
+        }
+        
+        function updateMusicButtons() {
+            for (let i = 1; i <= 11; i++) {
+                const toggle = document.getElementById(`musicToggle${i}`);
+                if (toggle) {
+                    if (musicPlaying) {
+                        toggle.textContent = "♫";
+                        toggle.classList.add('playing');
+                    } else {
+                        toggle.textContent = "♪";
+                        toggle.classList.remove('playing');
+                    }
+                }
+            }
+        }
+        
+        // Maze Game Functions
+        function initMazeControls() {
+            const upBtn = document.getElementById('upBtn');
+            const downBtn = document.getElementById('downBtn');
+            const leftBtn = document.getElementById('leftBtn');
+            const rightBtn = document.getElementById('rightBtn');
+            
+            upBtn.addEventListener('click', () => movePlayer(0, -1));
+            downBtn.addEventListener('click', () => movePlayer(0, 1));
+            leftBtn.addEventListener('click', () => movePlayer(-1, 0));
+            rightBtn.addEventListener('click', () => movePlayer(1, 0));
+            
+            // Keyboard controls
+            document.addEventListener('keydown', (e) => {
+                if (currentPage !== 10) return;
+                
+                switch(e.key) {
+                    case 'ArrowUp':
+                    case 'w':
+                    case 'W':
+                        movePlayer(0, -1);
+                        break;
+                    case 'ArrowDown':
+                    case 's':
+                    case 'S':
+                        movePlayer(0, 1);
+                        break;
+                    case 'ArrowLeft':
+                    case 'a':
+                    case 'A':
+                        movePlayer(-1, 0);
+                        break;
+                    case 'ArrowRight':
+                    case 'd':
+                    case 'D':
+                        movePlayer(1, 0);
+                        break;
+                }
+            });
+            
+            console.log("Maze controls initialized");
+        }
+        
+        function initializeMaze() {
+            // Create a simple maze layout
+            // 0 = path, 1 = wall
+            const mazeLayout = [
+                [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+                [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1],
+                [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+                [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+                [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+                [1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+                [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+                [1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+                [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+                [1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+                [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+                [1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+                [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+                [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            ];
+            
+            maze = mazeLayout;
+            playerPosition = { x: 1, y: 1 };
+            goalPosition = { x: 13, y: 13 };
+            
+            console.log("Maze initialized");
+        }
+        
+        function renderMaze() {
+            const mazeElement = document.getElementById('maze');
+            if (!mazeElement) {
+                console.error("Maze element not found!");
+                return;
+            }
+            
+            mazeElement.innerHTML = '';
+            
+            for (let y = 0; y < 15; y++) {
+                for (let x = 0; x < 15; x++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('maze-cell');
+                    
+                    if (maze[y][x] === 1) {
+                        cell.classList.add('maze-wall');
+                    }
+                    
+                    if (x === playerPosition.x && y === playerPosition.y) {
+                        cell.classList.add('maze-player');
+                    }
+                    
+                    if (x === goalPosition.x && y === goalPosition.y) {
+                        cell.classList.add('maze-goal');
+                    }
+                    
+                    mazeElement.appendChild(cell);
+                }
+            }
+            
+            console.log("Maze rendered");
+        }
+        
+        function movePlayer(dx, dy) {
+            const newX = playerPosition.x + dx;
+            const newY = playerPosition.y + dy;
+            
+            // Check if move is valid (within bounds and not a wall)
+            if (newX >= 0 && newX < 15 && newY >= 0 && newY < 15 && maze[newY][newX] === 0) {
+                playerPosition.x = newX;
+                playerPosition.y = newY;
+                
+                // Check if player reached the goal
+                if (playerPosition.x === goalPosition.x && playerPosition.y === goalPosition.y) {
+                    document.getElementById('gameMessage').innerHTML = "You found me! ";
+                    document.getElementById('gameMessage').innerHTML += '<span class="love-icon"></span><br>Congratulations!';
+                    document.getElementById('gameMessage').style.color = "#FF6B8B";
+                    document.getElementById('gameMessage').style.fontWeight = "bold";
+                    
+                    setTimeout(() => {
+                        navigateToPage(11);
+                    }, 1500);
+                }
+                
+                renderMaze();
+            }
+        }
+        
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Also initialize if DOM is already loaded
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(init, 100);
+        }
+    </script>
+</body>
+</html>
